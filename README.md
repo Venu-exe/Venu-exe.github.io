@@ -1,72 +1,48 @@
 # Venu-exe | Cybersecurity Portfolio Website
 
-A high-fidelity, interactive cybersecurity portfolio designed specifically for **Venu-exe**. The application features an interactive terminal shell simulation, Matrix digital rain animation, live stats counters, project inspection modes, and a PGP-encrypted message terminal simulator.
+A dark hacker/terminal-themed single-page portfolio for **Venu-exe** — ethical hacker & security researcher.
 
 ## ✨ Features
-1. **Interactive Cyber Terminal**:
-   - Supports typing real commands: `help`, `about`, `skills`, `projects`, `scan`, `exploit`, `hackerone`, `bugcrowd`.
-   - Simulates terminal inspection of codebases (try: `inspect Portscanner` or `inspect ssh-bruteforce`).
-2. **Matrix Digital Rain Background**: High-performance canvas-based binary rain.
-3. **CRT HUD Theme**: A glowing retro-modern scanner theme responsive to all devices.
-4. **Platform Badging**: Showcase HackerOne, Bugcrowd, and GitHub.
-5. **Simulated Secure transmission channel**: Integrates contact forms with terminal outputs.
+- **Matrix digital rain** canvas background + CRT scanline/vignette overlays
+- **Typewriter terminal hero** (`whoami` / `mission.txt` / `status --all`) with HUD stat chips
+- **Glitch-text** profile header with framed avatar and scanning animation
+- **Animated skill bars** (arsenal), project cards, platform badges, journey timeline
+- **4 accent themes** (matrix green / cyan / purple / amber), persisted in `localStorage`
+- **Simulated secure contact channel** — PGP fingerprint display + terminal-style transmission log (messages stored locally only)
+- Sticky nav with active-section highlighting, mobile hamburger menu, scroll-reveal animations
+- Respects `prefers-reduced-motion`
 
 ## 🛠️ Tech Stack
-- HTML5 (Semantic Structure)
-- Vanilla CSS3 (Custom animations, CRT scanline effects, glow keyframes)
-- Vanilla JavaScript (Terminal command parser, Matrix animation canvas)
-- FontAwesome & Google Fonts (`Fira Code`, `Share Tech Mono`)
+- HTML5 (semantic, single page)
+- Vanilla CSS3 (custom properties, keyframe animations, glitch effect)
+- Vanilla JavaScript (canvas matrix rain, typewriter, IntersectionObserver reveals)
+- FontAwesome 6 + Google Fonts (`Fira Code`, `Share Tech Mono`)
 
-## 🚀 How to Run Locally
-Open the `index.html` file directly in any modern browser, or spin up a local development server from this directory:
+## 📁 Structure
+```
+index.html      — all sections (hero, profile, arsenal, projects, platforms, timeline, contact)
+style.css       — full theme (accent variables, responsive, CRT overlays)
+script.js       — matrix rain, typewriter, reveals, nav, accent picker, contact form
+assets/avatar.jpg
+robots.txt
+```
 
-### Python 3
+## 🚀 Run locally
 ```bash
+cd /home/venu/Projects/portfolio
 python3 -m http.server 8080
+# then open http://localhost:8080
 ```
-Then visit: `http://localhost:8080`
+(Opening `index.html` directly in a browser also works.)
 
-### Node.js / npm
-```bash
-npx http-server -p 8080
-```
-Then visit: `http://localhost:8080`
+## 🌐 Deploy for free
+- **GitHub Pages:** push this folder to `Venu-exe.github.io` (or any repo) → Settings → Pages → `main` branch → live at `https://venu-exe.github.io/`
+- **Vercel / Netlify:** drag-and-drop this folder for instant HTTPS deployment, then attach a custom domain (e.g. `venuexe.dev`, `venush.dev`).
+
+## ✏️ Customize
+- Text content: edit `index.html` (name, projects, links, PGP fingerprint, timeline)
+- Colors: accent themes are CSS variables on `:root` / `html[data-accent=...]` in `style.css`
+- Behavior: `script.js` (typing speed, matrix density, form log steps)
 
 ---
-
-## 🌐 Suitable Domain Recommendations for Venu-exe
-To deploy your personal portfolio, here are recommended, highly professional domain options:
-
-1. **`venuexe.dev`** (Highly Recommended)
-   - *Why:* Combines your Github name `Venu-exe` with the developer extension `.dev`. Since `.exe` is an executable extension and `.dev` stands for developer, this is highly tech-centric and memorable.
-2. **`venush.dev` / `venush.com`**
-   - *Why:* Aligns directly with your HackerOne & Bugcrowd handle (`venu-sh`), creating a cohesive personal security brand.
-3. **`venuexe.com`**
-   - *Why:* The classic `.com` is globally trusted, highly recognizable, and excellent for SEO.
-4. **`venusec.com` / `venusec.dev`**
-   - *Why:* Combines your name with the standard suffix for cybersecurity professionals ("sec").
-
----
-
-## ☁️ How to Deploy for Free
-
-### Option 1: GitHub Pages (Easiest)
-1. Initialize a Git repository here:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit of portfolio"
-   ```
-2. Create a new repository on GitHub named `Venu-exe.github.io` (or a custom repository name).
-3. Add the remote and push:
-   ```bash
-   git remote add origin https://github.com/Venu-exe/your-repo-name.git
-   git branch -M main
-   git push -u origin main
-   ```
-4. In GitHub, go to **Settings** > **Pages** > Select `main` branch > **Save**.
-5. Your portfolio will live at: `https://Venu-exe.github.io/` or your repository's pages URL.
-
-### Option 2: Vercel / Netlify
-- Drag-and-drop the `/home/venu/Projects/portfolio` folder directly into [Vercel](https://vercel.com) or [Netlify](https://netlify.com) for instant SSL-secured global deployment.
-- You can easily link your custom domain (e.g., `venuexe.dev` or `venush.com`) through their UI.
+*Ethical Hacking Only · Responsible Disclosure · No Harm. Just Protection.*
