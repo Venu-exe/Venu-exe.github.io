@@ -1,48 +1,44 @@
-# Venu-exe | Cybersecurity Portfolio Website
+# venus3c | Venu Gopal — Portfolio
 
-A dark hacker/terminal-themed single-page portfolio for **Venu-exe** — ethical hacker & security researcher.
+A unique hybrid portfolio: professional dark-navy design + hacker-terminal flair. Live at **https://venu-exe.github.io/**
 
 ## ✨ Features
-- **Matrix digital rain** canvas background + CRT scanline/vignette overlays
-- **Typewriter terminal hero** (`whoami` / `mission.txt` / `status --all`) with HUD stat chips
-- **Glitch-text** profile header with framed avatar and scanning animation
-- **Animated skill bars** (arsenal), project cards, platform badges, journey timeline
-- **4 accent themes** (matrix green / cyan / purple / amber), persisted in `localStorage`
-- **Simulated secure contact channel** — PGP fingerprint display + terminal-style transmission log (messages stored locally only)
-- Sticky nav with active-section highlighting, mobile hamburger menu, scroll-reveal animations
-- Respects `prefers-reduced-motion`
+- **Interactive hero terminal** — real command input: `help`, `whoami`, `profile`, `skills`, `projects`, `platforms`, `journey`, `contact`, `email`, `coffee`, `hack`, `sudo`, `clear`, `exit`
+- **Layered animated background** — moving grid + mouse-parallax glow orbs + subtle matrix rain + CRT scanlines
+- **Glitch h1** (`venus3c`) on hover, gradient text, "available for collaboration" pulsing badge
+- **Animated stat counters** — programs tested, reports submitted, tools built, platforms active
+- **4 accent themes** (cyan / green / violet / amber) persisted in `localStorage`
+- Profile with avatar scan-frame, focus tags, PGP fingerprint · 8 arsenal cards with tool tags
+- 15 pinned project cards + "view all 31 repositories" · 4 platform cards (HackerOne, Bugcrowd, Intigriti, GitHub)
+- Journey timeline (no years — numbered nodes) · Buy Me a Coffee section · 6 contact cards
+- Sticky nav with active-section highlighting, mobile hamburger, scroll reveals, `prefers-reduced-motion` support
 
-## 🛠️ Tech Stack
-- HTML5 (semantic, single page)
-- Vanilla CSS3 (custom properties, keyframe animations, glitch effect)
-- Vanilla JavaScript (canvas matrix rain, typewriter, IntersectionObserver reveals)
-- FontAwesome 6 + Google Fonts (`Fira Code`, `Share Tech Mono`)
+## 🛠️ Tech stack
+Vanilla HTML5 / CSS3 / JavaScript — no build step. Fonts: Inter, Space Grotesk, JetBrains Mono (Google Fonts). Icons: FontAwesome 6 CDN.
 
 ## 📁 Structure
 ```
-index.html      — all sections (hero, profile, arsenal, projects, platforms, timeline, contact)
-style.css       — full theme (accent variables, responsive, CRT overlays)
-script.js       — matrix rain, typewriter, reveals, nav, accent picker, contact form
+index.html   — all sections
+style.css    — theme (accent vars on html[data-accent], responsive)
+script.js    — matrix rain, orb parallax, reveals, counters, nav, terminal engine
 assets/avatar.jpg
+.nojekyll    — serve as pure static site on GitHub Pages
 robots.txt
 ```
 
 ## 🚀 Run locally
 ```bash
 cd /home/venu/Projects/portfolio
-python3 -m http.server 8080
-# then open http://localhost:8080
+python3 -m http.server 8080   # → http://localhost:8080
 ```
-(Opening `index.html` directly in a browser also works.)
 
-## 🌐 Deploy for free
-- **GitHub Pages:** push this folder to `Venu-exe.github.io` (or any repo) → Settings → Pages → `main` branch → live at `https://venu-exe.github.io/`
-- **Vercel / Netlify:** drag-and-drop this folder for instant HTTPS deployment, then attach a custom domain (e.g. `venuexe.dev`, `venush.dev`).
+## 🌐 Deploy
+Pushing `main` of `Venu-exe.github.io` auto-publishes to https://venu-exe.github.io/ (GitHub Pages, root, `.nojekyll`).
 
 ## ✏️ Customize
-- Text content: edit `index.html` (name, projects, links, PGP fingerprint, timeline)
-- Colors: accent themes are CSS variables on `:root` / `html[data-accent=...]` in `style.css`
-- Behavior: `script.js` (typing speed, matrix density, form log steps)
+- Identity/content: `index.html` (name, handle, links, projects, PGP key)
+- Colors: `:root` + `html[data-accent=...]` in `style.css`
+- Terminal commands: `COMMANDS` map in `script.js`
 
 ---
-*Ethical Hacking Only · Responsible Disclosure · No Harm. Just Protection.*
+*Ethical hacking only · responsible disclosure · no harm, just protection.*

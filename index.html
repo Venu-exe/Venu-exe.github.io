@@ -1,108 +1,116 @@
 <!DOCTYPE html>
-<html lang="en" data-accent="green">
+<html lang="en" data-accent="cyan">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Venu-exe | Ethical Hacker & Security Researcher</title>
-    <meta name="description" content="Portfolio of Venu-exe, an ethical hacker and security researcher specializing in bug bounties, web application security, and offensive tool development.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050807'/%3E%3Ctext x='4' y='22' font-family='monospace' font-size='16' fill='%2300ff41'%3E%3E_%3C/text%3E%3C/svg%3E">
-    <!-- Google Fonts -->
+    <title>venus3c | Venu Gopal — Security Researcher & Bug Bounty Hunter</title>
+    <meta name="description" content="venus3c (Venu Gopal) — security researcher and bug bounty hunter specializing in web application security, API testing, IDOR, auth bypass, and vulnerability research. Creator of 31 open-source security tools.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070b14'/%3E%3Ctext x='5' y='23' font-family='monospace' font-size='17' font-weight='bold' fill='%2300d4ff'%3E%3E_%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <!-- FontAwesome for icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Matrix rain background -->
+    <!-- layered background: grid + orbs + matrix rain + CRT scanlines -->
+    <div class="bg-animated" aria-hidden="true">
+        <div class="grid"></div>
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
     <canvas id="matrix-canvas" aria-hidden="true"></canvas>
-    <!-- CRT overlays -->
     <div class="scanlines" aria-hidden="true"></div>
-    <div class="vignette" aria-hidden="true"></div>
 
-    <!-- ===== Header / Nav ===== -->
-    <header class="site-header" id="siteHeader">
-        <a class="logo" href="#home">
-            <span class="logo-prompt">venu@security:~#</span>
-            <span class="logo-text">Venu-exe</span><span class="cursor">_</span>
-        </a>
-
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-
-        <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-            <a href="#home" class="nav-link">home</a>
-            <a href="#about" class="nav-link">profile</a>
-            <a href="#arsenal" class="nav-link">arsenal</a>
-            <a href="#projects" class="nav-link">projects</a>
-            <a href="#platforms" class="nav-link">platforms</a>
-            <a href="#timeline" class="nav-link">timeline</a>
-            <a href="#contact" class="nav-link">contact</a>
-        </nav>
-
-        <div class="accent-picker" title="Accent color">
-            <button class="accent-dot active" data-accent="green"  aria-label="Matrix green"></button>
-            <button class="accent-dot" data-accent="cyan"   aria-label="Cyberpunk cyan"></button>
-            <button class="accent-dot" data-accent="purple" aria-label="Cyberpunk purple"></button>
-            <button class="accent-dot" data-accent="amber"  aria-label="Amber alert"></button>
+    <!-- ===== Nav ===== -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#home" class="logo">&gt; venus3c<span class="cursor">_</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#profile">profile</a></li>
+                <li><a href="#arsenal">arsenal</a></li>
+                <li><a href="#projects">projects</a></li>
+                <li><a href="#platforms">platforms</a></li>
+                <li><a href="#journey">journey</a></li>
+                <li><a href="#contact" class="nav-cta">hire_me</a></li>
+            </ul>
+            <div class="accent-picker" title="Accent color">
+                <button class="accent-dot active" data-accent="cyan"   aria-label="Cyan"></button>
+                <button class="accent-dot" data-accent="green"  aria-label="Green"></button>
+                <button class="accent-dot" data-accent="violet" aria-label="Violet"></button>
+                <button class="accent-dot" data-accent="amber"  aria-label="Amber"></button>
+            </div>
         </div>
-    </header>
+    </nav>
 
-    <main>
+    <main class="container">
         <!-- ===== Hero ===== -->
-        <section id="home" class="hero">
-            <div class="hud-row reveal">
-                <div class="hud-chip"><span class="hud-label">SYSTEM_STATUS</span><span class="hud-value blink">ONLINE</span></div>
-                <div class="hud-chip"><span class="hud-label">DISCLOSED_VULNS</span><span class="hud-value">ACTIVE</span></div>
-                <div class="hud-chip"><span class="hud-label">ARSENAL_LOADED</span><span class="hud-value">100%</span></div>
-                <div class="hud-chip"><span class="hud-label">CURRENT_TGT</span><span class="hud-value">RESPONSIBLE_DISC</span></div>
+        <section class="hero" id="home">
+            <div class="hero-content fade-in">
+                <div class="hero-badge"><span class="dot"></span> available for collaboration</div>
+                <h1 class="glitch" data-text="venus3c">venus<span class="gradient">3c</span></h1>
+                <div class="subtitle">$ whoami → Venu Gopal · security researcher &amp; bug bounty hunter</div>
+                <p class="desc">
+                    Security researcher from Tiruvannamalai, India. I find vulnerabilities in web applications,
+                    APIs, and cloud infrastructure — specialized in <b>IDOR</b>, <b>authentication bypass</b>,
+                    and <b>broken access control</b>. Creator of 31 open-source security tools.
+                    Active on HackerOne, Bugcrowd, and Intigriti.
+                </p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary">view_projects →</a>
+                    <a href="https://github.com/Venu-exe" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://www.buymeacoffee.com/rvenugopalw" target="_blank" rel="noopener noreferrer" class="btn btn-coffee">☕ Buy Me a Coffee</a>
+                </div>
             </div>
 
-            <div class="terminal-window reveal">
-                <div class="terminal-bar">
-                    <div class="win-btns">
-                        <span class="win-btn close"></span>
-                        <span class="win-btn minimize"></span>
-                        <span class="win-btn maximize"></span>
+            <!-- interactive terminal -->
+            <div class="terminal fade-in" id="terminal">
+                <div class="terminal-header">
+                    <span class="terminal-dot r"></span>
+                    <span class="terminal-dot y"></span>
+                    <span class="terminal-dot g"></span>
+                    <span class="terminal-title">venus3c@kali:~$ — interactive shell</span>
+                </div>
+                <div class="terminal-body" id="termBody">
+                    <div class="term-output" id="termOutput"></div>
+                    <div class="term-input-line">
+                        <span class="prompt">venus3c@kali:~$</span>
+                        <input type="text" id="termInput" autocomplete="off" spellcheck="false" aria-label="Terminal input" placeholder="type 'help'">
+                        <span class="cursor block"></span>
                     </div>
-                    <span class="terminal-title">venu@security:~ — interactive_shell</span>
-                </div>
-                <div class="terminal-body">
-                    <p><span class="t-prompt">venu@security:~$</span> whoami</p>
-                    <p class="t-out" id="typeWho"></p>
-                    <p><span class="t-prompt">venu@security:~$</span> cat mission.txt</p>
-                    <p class="t-out" id="typeMission"></p>
-                    <p><span class="t-prompt">venu@security:~$</span> status --all</p>
-                    <p class="t-out" id="typeStatus"></p>
-                    <p><span class="t-prompt">venu@security:~$</span> <span class="cursor">▊</span></p>
                 </div>
             </div>
-
-            <div class="hero-cta reveal">
-                <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-terminal"></i> ./view_projects</a>
-                <a href="#contact" class="btn btn-ghost"><i class="fa-solid fa-paper-plane"></i> ./establish_contact</a>
-            </div>
-
-            <a class="scroll-hint" href="#about" aria-label="Scroll to profile">[ scroll ]<span>▾</span></a>
         </section>
 
-        <!-- ===== About / Profile ===== -->
-        <section id="about" class="section">
-            <h2 class="section-title reveal"><span class="sec-num">01</span> // profile</h2>
-            <div class="about-grid">
-                <div class="profile-frame reveal">
-                    <img src="assets/avatar.jpg" alt="Venu-exe cyber avatar" class="profile-img">
+        <!-- ===== Stats ===== -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card fade-in"><div class="stat-num" data-target="8">0</div><div class="stat-label">Programs Tested</div></div>
+                <div class="stat-card fade-in"><div class="stat-num" data-target="6">0</div><div class="stat-label">Reports Submitted</div></div>
+                <div class="stat-card fade-in"><div class="stat-num" data-target="31">0</div><div class="stat-label">Tools Built</div></div>
+                <div class="stat-card fade-in"><div class="stat-num" data-target="3">0</div><div class="stat-label">Platforms Active</div></div>
+            </div>
+        </section>
+
+        <!-- ===== Profile ===== -->
+        <section id="profile" class="section">
+            <div class="section-header fade-in">
+                <div class="section-tag">profile</div>
+                <h2 class="section-title">The operator behind <span class="accent">venus3c</span></h2>
+            </div>
+            <div class="profile-grid">
+                <div class="profile-frame fade-in">
+                    <img src="assets/avatar.jpg" alt="venus3c avatar" class="profile-img">
                     <span class="corner tl"></span><span class="corner tr"></span>
                     <span class="corner bl"></span><span class="corner br"></span>
                     <span class="profile-scan" aria-hidden="true"></span>
                 </div>
-                <div class="about-info reveal">
-                    <h1 class="glitch" data-text="VENU-EXE">VENU-EXE</h1>
-                    <p class="headline">Ethical Hacker &amp; Offensive Tool Developer</p>
-                    <div class="divider"></div>
+                <div class="profile-info fade-in">
                     <p class="mission">
                         <i class="fa-solid fa-quote-left"></i>
                         Finding vulnerabilities before the bad guys do. Writing secure code.
@@ -110,238 +118,151 @@
                         <i class="fa-solid fa-quote-right"></i>
                     </p>
                     <ul class="facts">
-                        <li><span class="fact-label">location:</span> Tiruvannamalai, Tamil Nadu, India</li>
-                        <li><span class="fact-label">specialization:</span> Web Pentesting / Bug Hunting / Automation</li>
-                        <li><span class="fact-label">ethos:</span> No Harm. Just Protection.</li>
+                        <li><span>real_name:</span> Venu Gopal</li>
+                        <li><span>handle:</span> venus3c · <span>alias:</span> z3r00s3c</li>
+                        <li><span>location:</span> Tiruvannamalai, Tamil Nadu, India</li>
+                        <li><span>specialization:</span> Web Pentesting / Bug Hunting / Automation</li>
+                        <li><span>ethos:</span> No Harm. Just Protection.</li>
+                        <li><span>email:</span> <a href="mailto:rvenugopal152007@gmail.com">rvenugopal152007@gmail.com</a></li>
                     </ul>
-                    <div class="btn-row">
-                        <a href="https://github.com/Venu-exe" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fa-brands fa-github"></i> github</a>
-                        <a href="https://hackerone.com/venu-sh" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fa-solid fa-shield-halved"></i> hackerone</a>
+                    <div class="focus-row">
+                        <span class="focus-label">focus:</span>
+                        <span class="tag">IDOR</span><span class="tag">Auth Bypass</span><span class="tag">BAC</span><span class="tag">GraphQL</span><span class="tag">API Security</span>
+                    </div>
+                    <div class="pgp-box">
+                        <span class="pgp-header"><i class="fa-solid fa-key"></i> public_key_fingerprint</span>
+                        <code class="pgp-key">B62E C921 A55F 88DE D4F1 8C73 1B09 F0A2 VNU1 337X</code>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== Skills / Arsenal ===== -->
+        <!-- ===== Arsenal / Skills ===== -->
         <section id="arsenal" class="section">
-            <h2 class="section-title reveal"><span class="sec-num">02</span> // threat_arsenal</h2>
+            <div class="section-header fade-in">
+                <div class="section-tag">arsenal</div>
+                <h2 class="section-title">Technical <span class="accent">Arsenal</span></h2>
+                <p class="section-desc">Tools and methodologies I use for security research and development.</p>
+            </div>
             <div class="skills-grid">
-                <div class="skill-category reveal">
-                    <h3><i class="fa-solid fa-code"></i> languages_&amp;_automation</h3>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Python (offensive tools / dev)</span><span>80%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Bash (automation / recon)</span><span>75%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="75"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>JavaScript / HTML5 / CSS3</span><span>65%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="65"></div></div>
-                    </div>
-                </div>
-
-                <div class="skill-category reveal">
-                    <h3><i class="fa-solid fa-bug"></i> pentesting_&amp;_bounties</h3>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Web application security</span><span>85%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Bug bounty hunting</span><span>80%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Recon &amp; asset discovery</span><span>90%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                    </div>
-                </div>
-
-                <div class="skill-category reveal">
-                    <h3><i class="fa-solid fa-circle-nodes"></i> research_sectors</h3>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Red team ops (learning)</span><span>60%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="60"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>SOC &amp; threat analysis (learning)</span><span>55%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="55"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Mobile app pentesting (learning)</span><span>45%</span></div>
-                        <div class="skill-bar"><div class="skill-fill" data-level="45"></div></div>
-                    </div>
-                </div>
+                <div class="skill-card fade-in"><div class="skill-icon">🔍</div><h3>Web Application Testing</h3><p>Manual testing for OWASP Top 10, business logic flaws, access control issues, and authentication bypasses.</p><div class="skill-tools"><span class="tool">Burp Suite Pro</span><span class="tool">OWASP ZAP</span><span class="tool">Manual Testing</span></div></div>
+                <div class="skill-card fade-in"><div class="skill-icon">🔌</div><h3>API Security</h3><p>REST &amp; GraphQL API testing for IDOR, BFLA, mass assignment, injection, and excessive data exposure.</p><div class="skill-tools"><span class="tool">GraphQL</span><span class="tool">Postman</span><span class="tool">InQL</span><span class="tool">APIFlowHunter</span></div></div>
+                <div class="skill-card fade-in"><div class="skill-icon">🌐</div><h3>Reconnaissance</h3><p>Subdomain enumeration, endpoint discovery, attack surface mapping, and OSINT. Built 5+ custom recon tools.</p><div class="skill-tools"><span class="tool">Subfinder</span><span class="tool">httpx</span><span class="tool">Nuclei</span><span class="tool">Beast</span><span class="tool">AssetMap</span></div></div>
+                <div class="skill-card fade-in"><div class="skill-icon">🔐</div><h3>Authentication Testing</h3><p>OTP bypass, session management, JWT analysis, OAuth/SSO flows, MFA bypass techniques.</p><div class="skill-tools"><span class="tool">Burp Suite</span><span class="tool">JWT.io</span><span class="tool">Auth0</span></div></div>
+                <div class="skill-card fade-in"><div class="skill-icon">📱</div><h3>Mobile Security</h3><p>Android/iOS app testing — insecure storage, deep links, API abuse, and reverse engineering.</p><div class="skill-tools"><span class="tool">MobSF</span><span class="tool">Frida</span><span class="tool">JADX</span></div></div>
+                <div class="skill-card fade-in"><div class="skill-icon">☁️</div><h3>Cloud Security</h3><p>AWS S3 misconfigurations, IAM issues, and cloud infrastructure testing.</p><div class="skill-tools"><span class="tool">AWS CLI</span><span class="tool">S3 Toolkit</span><span class="tool">ScoutSuite</span></div></div>
+                <div class="skill-card fade-in"><div class="skill-icon">🐍</div><h3>Programming</h3><p>Python, C, Shell scripting, and JavaScript for tool development and automation.</p><div class="skill-tools"><span class="tool">Python</span><span class="tool">C</span><span class="tool">Bash</span><span class="tool">JavaScript</span></div></div>
+                <div class="skill-card fade-in"><div class="skill-icon">📊</div><h3>Report Writing</h3><p>Clear, structured vulnerability reports with reproduction steps, impact analysis, and remediation advice.</p><div class="skill-tools"><span class="tool">BountyReport</span><span class="tool">CVSS 3.1</span><span class="tool">Markdown</span></div></div>
             </div>
         </section>
 
         <!-- ===== Projects ===== -->
         <section id="projects" class="section">
-            <h2 class="section-title reveal"><span class="sec-num">03</span> // pinned_repos</h2>
+            <div class="section-header fade-in">
+                <div class="section-tag">projects</div>
+                <h2 class="section-title">Open Source <span class="accent">Tools</span></h2>
+                <p class="section-desc">Security tools and utilities built for the bug bounty community. 31 repositories on GitHub.</p>
+            </div>
             <div class="projects-grid">
-                <article class="project-card reveal">
-                    <div class="card-top">
-                        <span class="proj-lang"><i class="fa-brands fa-python"></i> python</span>
-                        <a href="https://github.com/Venu-exe/ssh-bruteforce" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="ssh-bruteforce on GitHub"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                    <h3>ssh-bruteforce</h3>
-                    <p>Multi-threaded SSH brute-forcing tool to evaluate password strength on target hosts with high throughput and dictionary attack support.</p>
-                    <div class="tags"><span>bruteforce</span><span>ssh</span><span>threading</span></div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="card-top">
-                        <span class="proj-lang"><i class="fa-brands fa-python"></i> python</span>
-                        <a href="https://github.com/Venu-exe/Portscanner" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Portscanner on GitHub"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                    <h3>Portscanner</h3>
-                    <p>Fast TCP/UDP port scanner using custom sockets to check active ports, grab banners, and detect service versions on targeted IPs.</p>
-                    <div class="tags"><span>scanner</span><span>sockets</span><span>recon</span></div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="card-top">
-                        <span class="proj-lang"><i class="fa-brands fa-python"></i> python</span>
-                        <a href="https://github.com/Venu-exe/keylogger" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="keylogger on GitHub"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                    <h3>keylogger</h3>
-                    <p>Keystroke logger built for educational security testing, with local storage and email notification for security monitoring.</p>
-                    <div class="tags"><span>monitoring</span><span>osint</span><span>malware-analysis</span></div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="card-top">
-                        <span class="proj-lang"><i class="fa-brands fa-python"></i> python</span>
-                        <a href="https://github.com/Venu-exe/recon" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="recon on GitHub"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                    <h3>recon</h3>
-                    <p>Information gathering framework aggregating subdomains, resolved IPs, DNS records, and exposed configuration paths on assets.</p>
-                    <div class="tags"><span>recon</span><span>subdomains</span><span>dns</span><span>automation</span></div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="card-top">
-                        <span class="proj-lang"><i class="fa-solid fa-terminal"></i> bash</span>
-                        <a href="https://github.com/Venu-exe/full-recon" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="full-recon on GitHub"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                    <h3>full-recon</h3>
-                    <p>Extensive shell pipeline automating domain reconnaissance — wraps Subfinder, Amass, Nuclei, HTTPX, Katana and more into one run.</p>
-                    <div class="tags"><span>shell</span><span>security-automation</span><span>bug-bounty</span></div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="card-top">
-                        <span class="proj-lang"><i class="fa-brands fa-markdown"></i> profile</span>
-                        <a href="https://github.com/Venu-exe/Venu-exe" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Profile repo on GitHub"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                    <h3>Venu-exe (profile)</h3>
-                    <p>Profile repository with stats visualizers and links mapping the overall mission and security research journey.</p>
-                    <div class="tags"><span>markdown</span><span>bio</span><span>overview</span></div>
-                </article>
+                <div class="project fade-in"><div class="project-icon">🎯</div><span class="project-lang">Python</span><h3>BountyCommand</h3><p>All-in-one bug bounty command center: targets, findings, payload lab, CVSS calculator, report generator.</p><a href="https://github.com/Venu-exe/bountycommand" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">💣</div><span class="project-lang">Python</span><h3>PayloadForge</h3><p>Zero-dependency payload generator &amp; mutator — 7 vuln types, 6 encodings, WAF-bypass variants.</p><a href="https://github.com/Venu-exe/payloadforge" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">📄</div><span class="project-lang">Python</span><h3>BountyReport</h3><p>Bug bounty report generator — CVSS 3.1 calculator, 27 vuln templates, 5 platform formats.</p><a href="https://github.com/Venu-exe/bountyreport" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">📡</div><span class="project-lang">Python</span><h3>VulnRadar</h3><p>Terminal mission control for bug bounty hunters — curses TUI with radar, targets, findings, loot tracker.</p><a href="https://github.com/Venu-exe/vulnradar" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">🔍</div><span class="project-lang">Python</span><h3>APIFlowHunter</h3><p>Discovers and maps API endpoints from OpenAPI/Postman/Swagger specs and JS/GraphQL.</p><a href="https://github.com/Venu-exe/APIFlowHunter" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">🛡️</div><span class="project-lang">Python</span><h3>TakeoverHunter</h3><p>Zero-dependency subdomain takeover detector — DNS + HTTP fingerprinting against ~45 services.</p><a href="https://github.com/Venu-exe/takeoverhunter" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">⚡</div><span class="project-lang">C</span><h3>Beast</h3><p>Fast, multi-threaded recon toolkit — DNS, ports, subdomains, TLS, security headers. Pure C, single binary.</p><a href="https://github.com/Venu-exe/Beast" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">🗺️</div><span class="project-lang">C</span><h3>AssetMap</h3><p>Fast recon &amp; fingerprinting toolkit — favicon hash, crt.sh, SSL fingerprint, security header audit.</p><a href="https://github.com/Venu-exe/assetmap" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">🔬</div><span class="project-lang">Python</span><h3>IDOR Prober</h3><p>Probes API endpoints for Insecure Direct Object Reference vulnerabilities.</p><a href="https://github.com/Venu-exe/idor_prober" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">☁️</div><span class="project-lang">Python</span><h3>S3 Toolkit</h3><p>Enumerates and checks S3 buckets for public access and misconfigurations.</p><a href="https://github.com/Venu-exe/s3-toolkit" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">🎯</div><span class="project-lang">Shell</span><h3>Full Recon</h3><p>Shell pipeline that chains recon tools into one end-to-end bug bounty workflow.</p><a href="https://github.com/Venu-exe/full-recon" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">🕸️</div><span class="project-lang">Python</span><h3>JSScope</h3><p>Scans JavaScript files for exposed API endpoints, secrets, and GraphQL schemas during recon.</p><a href="https://github.com/Venu-exe/JSScope" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">📦</div><span class="project-lang">Python</span><h3>BountyRecon</h3><p>All-in-one bug bounty recon toolkit — zero dependencies, pure Python.</p><a href="https://github.com/Venu-exe/bountyrecon" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">⌨️</div><span class="project-lang">Python</span><h3>JsonExploit</h3><p>Parses and probes JSON responses/APIs for exposed data and misconfigurations during recon.</p><a href="https://github.com/Venu-exe/JsonExploit" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+                <div class="project fade-in"><div class="project-icon">🔬</div><span class="project-lang">Python</span><h3>Port Scanner</h3><p>Simple multi-threaded TCP port scanner written in Python.</p><a href="https://github.com/Venu-exe/Portscanner" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+            </div>
+            <div class="center-row fade-in">
+                <a href="https://github.com/Venu-exe?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View All 31 Repositories →</a>
             </div>
         </section>
 
         <!-- ===== Platforms ===== -->
         <section id="platforms" class="section">
-            <h2 class="section-title reveal"><span class="sec-num">04</span> // platforms</h2>
-            <p class="section-sub reveal">Active on responsible-disclosure &amp; bounty programs:</p>
+            <div class="section-header fade-in">
+                <div class="section-tag">platforms</div>
+                <h2 class="section-title">Bug Bounty <span class="accent">Platforms</span></h2>
+                <p class="section-desc">Active on major platforms with a proven track record.</p>
+            </div>
             <div class="platforms-grid">
-                <a href="https://hackerone.com/venu-sh" target="_blank" rel="noopener noreferrer" class="platform-card reveal">
-                    <div class="platform-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                    <h3>HackerOne</h3>
-                    <span class="platform-handle">@venu-sh</span>
-                    <p>Submitting validated critical vulnerability reports and assisting vendors in mitigation.</p>
-                    <span class="status-badge"><span class="badge-dot"></span> active</span>
-                </a>
-                <a href="https://bugcrowd.com/h/venu-sh" target="_blank" rel="noopener noreferrer" class="platform-card reveal">
-                    <div class="platform-icon"><i class="fa-solid fa-bug"></i></div>
-                    <h3>Bugcrowd</h3>
-                    <span class="platform-handle">venu-sh</span>
-                    <p>Participating in private and public programs targeting enterprise web scopes.</p>
-                    <span class="status-badge"><span class="badge-dot"></span> active</span>
-                </a>
-                <a href="https://github.com/Venu-exe" target="_blank" rel="noopener noreferrer" class="platform-card reveal">
-                    <div class="platform-icon"><i class="fa-brands fa-github"></i></div>
-                    <h3>GitHub</h3>
-                    <span class="platform-handle">@Venu-exe</span>
-                    <p>Open-source security utilities, bash scanning scripts, and automated recon tools.</p>
-                    <span class="status-badge"><span class="badge-dot"></span> active</span>
-                </a>
+                <a href="https://hackerone.com/venuexee?type=user" target="_blank" rel="noopener noreferrer" class="platform fade-in"><div class="platform-icon">🎯</div><div class="name">HackerOne</div><div class="handle">@venuexee</div><span class="platform-link">View Profile →</span></a>
+                <a href="https://bugcrowd.com/h/venu-sh" target="_blank" rel="noopener noreferrer" class="platform fade-in"><div class="platform-icon">🐛</div><div class="name">Bugcrowd</div><div class="handle">@venu-sh</div><span class="platform-link">View Profile →</span></a>
+                <a href="https://app.intigriti.com/researcher/profile/z3r00s3c" target="_blank" rel="noopener noreferrer" class="platform fade-in"><div class="platform-icon">🛡️</div><div class="name">Intigriti</div><div class="handle">@z3r00s3c</div><span class="platform-link">View Profile →</span></a>
+                <a href="https://github.com/Venu-exe" target="_blank" rel="noopener noreferrer" class="platform fade-in"><div class="platform-icon">💻</div><div class="name">GitHub</div><div class="handle">Venu-exe</div><span class="platform-link">View Profile →</span></a>
             </div>
         </section>
 
-        <!-- ===== Timeline ===== -->
-        <section id="timeline" class="section">
-            <h2 class="section-title reveal"><span class="sec-num">05</span> // journey_timeline</h2>
+        <!-- ===== Journey (no years) ===== -->
+        <section id="journey" class="section">
+            <div class="section-header fade-in">
+                <div class="section-tag">journey</div>
+                <h2 class="section-title">The <span class="accent">Path</span> So Far</h2>
+            </div>
             <div class="timeline">
-                <div class="timeline-item reveal">
-                    <span class="timeline-date">2026</span>
-                    <h3>Pushed automated recon suite</h3>
-                    <p>Shipped <code>full-recon</code>, combining passive subdomain lookups with active asset auditing in one optimized pipeline.</p>
+                <div class="timeline-item fade-in">
+                    <span class="timeline-node">01</span>
+                    <h3>The spark</h3>
+                    <p>Began the operational study of Python &amp; Bash, networking protocols, and web application attack vectors.</p>
                 </div>
-                <div class="timeline-item reveal">
-                    <span class="timeline-date">2025</span>
-                    <h3>Responsible disclosures</h3>
-                    <p>Joined bug bounty programs on HackerOne and Bugcrowd, reporting verified vulnerabilities to corporate vendors.</p>
+                <div class="timeline-item fade-in">
+                    <span class="timeline-node">02</span>
+                    <h3>Toolkit arsenal</h3>
+                    <p>Authored and released 31 open-source security utilities — scanners, recon pipelines, payload forges, report generators.</p>
                 </div>
-                <div class="timeline-item reveal">
-                    <span class="timeline-date">2024</span>
-                    <h3>Security toolkit arsenal</h3>
-                    <p>Authored open-source utilities including <code>ssh-bruteforce</code>, <code>Portscanner</code>, and monitoring tools.</p>
+                <div class="timeline-item fade-in">
+                    <span class="timeline-node">03</span>
+                    <h3>Responsible disclosure</h3>
+                    <p>Joined bug bounty programs on HackerOne, Bugcrowd, and Intigriti — reporting verified vulnerabilities to vendors.</p>
                 </div>
-                <div class="timeline-item reveal">
-                    <span class="timeline-date">2023</span>
-                    <h3>Cybersecurity &amp; programming</h3>
-                    <p>Began operational study of Python/Bash, networking protocols, and web application attack vectors.</p>
+                <div class="timeline-item fade-in">
+                    <span class="timeline-node">04</span>
+                    <h3>Full automation</h3>
+                    <p>Shipped <code>full-recon</code> — combining passive subdomain lookups with active asset auditing in one pipeline.</p>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===== Coffee ===== -->
+        <section id="coffee" class="section">
+            <div class="coffee-card fade-in">
+                <h3>☕ Buy Me a Coffee</h3>
+                <p>If you find my work helpful, consider buying me a coffee to keep the research going!</p>
+                <a href="https://www.buymeacoffee.com/rvenugopalw" target="_blank" rel="noopener noreferrer" class="coffee-btn">☕ Buy Me a Coffee</a>
             </div>
         </section>
 
         <!-- ===== Contact ===== -->
-        <section id="contact" class="section">
-            <h2 class="section-title reveal"><span class="sec-num">06</span> // secure_channel</h2>
-            <div class="contact-grid">
-                <div class="contact-meta reveal">
-                    <h3>establish_tunnel()</h3>
-                    <p>Want to report a vulnerability, collaborate on tooling, or hire me for pentesting/consulting? Send it through this channel.</p>
-                    <p class="text-mute"><i class="fa-solid fa-lock"></i> End-to-end simulation — messages are logged locally in your browser only.</p>
-                    <div class="pgp-box">
-                        <span class="pgp-header"><i class="fa-solid fa-key"></i> public_key_fingerprint</span>
-                        <code class="pgp-key">B62E C921 A55F 88DE D4F1 8C73 1B09 F0A2 VNU1 337X</code>
-                    </div>
-                    <ul class="contact-links">
-                        <li><a href="https://github.com/Venu-exe" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> github.com/Venu-exe</a></li>
-                        <li><a href="https://hackerone.com/venu-sh" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-shield-halved"></i> hackerone.com/venu-sh</a></li>
-                        <li><a href="https://bugcrowd.com/h/venu-sh" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-bug"></i> bugcrowd.com/h/venu-sh</a></li>
-                    </ul>
-                </div>
-
-                <form id="contactForm" class="contact-form reveal" novalidate>
-                    <div class="form-group">
-                        <label for="cf-name">&gt; identity</label>
-                        <input type="text" id="cf-name" name="name" required placeholder="Name or organization" autocomplete="off">
-                    </div>
-                    <div class="form-group">
-                        <label for="cf-email">&gt; return_address</label>
-                        <input type="email" id="cf-email" name="email" required placeholder="Email or PGP address" autocomplete="off">
-                    </div>
-                    <div class="form-group">
-                        <label for="cf-msg">&gt; encrypted_message</label>
-                        <textarea id="cf-msg" name="message" rows="5" required placeholder="Type your message here..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> transmit</button>
-                    <div id="txLog" class="tx-log" aria-live="polite"></div>
-                </form>
+        <section id="contact" class="section contact-section">
+            <div class="section-header fade-in">
+                <div class="section-tag">contact</div>
+                <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
+                <p class="section-desc center">Open to collaboration, teaming, and security discussions. Report vulnerabilities via HackerOne/Bugcrowd/Intigriti or email with the PGP key above.</p>
+            </div>
+            <div class="contact-grid fade-in">
+                <a href="https://hackerone.com/venuexee?type=user" target="_blank" rel="noopener noreferrer" class="contact-card"><span class="icon">🔐</span><div><div class="label">HackerOne</div><div class="sub">@venuexee</div></div></a>
+                <a href="https://bugcrowd.com/h/venu-sh" target="_blank" rel="noopener noreferrer" class="contact-card"><span class="icon">🐛</span><div><div class="label">Bugcrowd</div><div class="sub">@venu-sh</div></div></a>
+                <a href="https://app.intigriti.com/researcher/profile/z3r00s3c" target="_blank" rel="noopener noreferrer" class="contact-card"><span class="icon">🛡️</span><div><div class="label">Intigriti</div><div class="sub">@z3r00s3c</div></div></a>
+                <a href="https://github.com/Venu-exe" target="_blank" rel="noopener noreferrer" class="contact-card"><span class="icon">💻</span><div><div class="label">GitHub</div><div class="sub">Venu-exe (31 repos)</div></div></a>
+                <a href="mailto:rvenugopal152007@gmail.com" class="contact-card"><span class="icon">✉️</span><div><div class="label">Email</div><div class="sub">rvenugopal152007@gmail.com</div></div></a>
+                <a href="https://www.buymeacoffee.com/rvenugopalw" target="_blank" rel="noopener noreferrer" class="contact-card"><span class="icon">☕</span><div><div class="label">Buy Me a Coffee</div><div class="sub">support the research</div></div></a>
             </div>
         </section>
     </main>
 
-    <!-- ===== Footer ===== -->
-    <footer class="site-footer">
-        <p class="motto">Ethical Hacking Only · Responsible Disclosure · No Harm. Just Protection.</p>
-        <p class="copy">© <span id="year">2026</span> Venu-exe — powered by digital stealth.</p>
-        <p class="footer-cmd">venu@security:~# <span class="cursor">▊</span></p>
+    <footer class="footer">
+        <div class="container">
+            <p>© <span id="year">2026</span> <span class="accent">venus3c</span> — Venu Gopal · Security Researcher &amp; Bug Bounty Hunter</p>
+            <p class="footer-sub">Based in Tiruvannamalai, India · Ethical hacking only — responsible disclosure · No harm, just protection.</p>
+            <p class="footer-cmd">venus3c@kali:~$ <span class="cursor">▊</span></p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
