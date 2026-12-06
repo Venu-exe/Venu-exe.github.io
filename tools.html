@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools | Venu-exe</title>
+  <meta name="description" content="All open-source security tools by Venu-exe — recon, web and API testing, offensive research and workflow utilities.">
+  <meta property="og:title" content="Tools | Venu-exe">
+  <meta property="og:description" content="All open-source security tools by Venu-exe — 34 projects across recon, web and API testing, offensive research and workflow.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://venu-exe.github.io/tools.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#070b14; --bg2:#0f1623; --card:#131b2e; --border:#1e2d4a;
+      --text:#e2e8f0; --muted:#94a3b8; --accent:#00d4ff; --accent2:#00ff88;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Inter',sans-serif; background:var(--bg); color:var(--text);
+      line-height:1.6; min-height:100vh;
+      background-image:
+        linear-gradient(rgba(0,212,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,212,255,.035) 1px,transparent 1px);
+      background-size:80px 80px;
+    }
+    a { color:var(--accent); text-decoration:none; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+    header.nav {
+      position:sticky; top:0; z-index:10; backdrop-filter:blur(12px);
+      background:rgba(7,11,20,.82); border-bottom:1px solid var(--border);
+    }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .logo { font-family:'JetBrains Mono',monospace; font-weight:500; color:var(--text); }
+    .logo b { color:var(--accent); }
+    .nav-links { display:flex; gap:22px; font-family:'JetBrains Mono',monospace; font-size:.85rem; }
+    .nav-links a { color:var(--muted); }
+    .nav-links a:hover { color:var(--accent); }
+    .hero { padding:64px 0 24px; }
+    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--accent); margin-bottom:12px; }
+    h1 { font-size:clamp(2rem,5vw,3.2rem); font-weight:800; letter-spacing:-.03em; }
+    h1 span { color:var(--accent); }
+    .sub { color:var(--muted); max-width:640px; margin-top:12px; }
+    .cat { margin:44px 0; scroll-margin-top:90px; }
+    .cat h2 {
+      font-family:'JetBrains Mono',monospace; font-size:1rem; text-transform:uppercase;
+      letter-spacing:.14em; color:var(--text); margin-bottom:18px;
+      padding-bottom:10px; border-bottom:1px solid var(--border);
+    }
+    .cat h2 .hash { color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+    .tool {
+      background:var(--card); border:1px solid var(--border); border-radius:14px;
+      padding:20px; display:flex; flex-direction:column; gap:10px;
+      transition:transform .18s ease,border-color .18s ease;
+      scroll-margin-top:90px;
+    }
+    .tool:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .tool:target { border-color:var(--accent2); box-shadow:0 0 0 1px var(--accent2); }
+    .tool-top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+    .tool h3 { font-size:1.1rem; font-weight:700; }
+    .lang {
+      font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--accent);
+      border:1px solid var(--border); border-radius:999px; padding:2px 9px; white-space:nowrap;
+    }
+    .tool p { color:var(--muted); font-size:.92rem; flex:1; }
+    .tool-link { font-family:'JetBrains Mono',monospace; font-size:.82rem; }
+    footer { border-top:1px solid var(--border); margin-top:60px; padding:28px 0; color:var(--muted); font-size:.85rem; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">venu<b>-exe</b></a>
+      <nav class="nav-links">
+        <a href="index.html">home</a>
+        <a href="index.html#projects">projects</a>
+        <a href="https://github.com/Venu-exe">github</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">$ ls -la ./tools</p>
+      <h1>All <span>Tools</span></h1>
+      <p class="sub">34 open-source security projects — recon, web and API testing,
+      offensive research, workflow and utilities. Each one is its own repository.</p>
+    </section>
+    <section class="cat">
+      <h2><span class="hash">#</span> Recon</h2>
+      <div class="grid">
+      <article class="tool" id="apiflowhunter">
+        <div class="tool-top">
+          <h3>APIFlowHunter</h3>
+          <span class="lang">C</span>
+        </div>
+        <p>Map API endpoints from OpenAPI, Postman, Swagger, JS and GraphQL.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/APIFlowHunter">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="assetmap">
+        <div class="tool-top">
+          <h3>AssetMap</h3>
+          <span class="lang">C</span>
+        </div>
+        <p>Fast recon and fingerprinting: favicon hashes, crt.sh, TLS, security headers.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/assetmap">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="beast">
+        <div class="tool-top">
+          <h3>Beast</h3>
+          <span class="lang">C</span>
+        </div>
+        <p>Multi-threaded recon toolkit for DNS, ports, subdomains and TLS. Single C binary.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/Beast">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="bountyrecon">
+        <div class="tool-top">
+          <h3>BountyRecon</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>All-in-one bug bounty recon toolkit. Zero dependencies, pure Python.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/bountyrecon">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="full-recon">
+        <div class="tool-top">
+          <h3>Full Recon</h3>
+          <span class="lang">Shell</span>
+        </div>
+        <p>Shell pipeline that chains recon tools into one end-to-end workflow.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/full-recon">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="jsscope">
+        <div class="tool-top">
+          <h3>JSScope</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Scan JavaScript for exposed API endpoints, secrets and GraphQL schemas.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/JSScope">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="portscanner">
+        <div class="tool-top">
+          <h3>Port Scanner</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Simple multi-threaded TCP port scanner written in Python.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/Portscanner">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="recon">
+        <div class="tool-top">
+          <h3>Recon</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Python recon toolkit for bug bounty and OSINT workflows.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/recon">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="ssrf">
+        <div class="tool-top">
+          <h3>Ssrf</h3>
+          <span class="lang">Shell</span>
+        </div>
+        <p>Blind / OOB SSRF callback helper with per-request labels and exact correlation.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/Ssrf">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="takeoverhunter">
+        <div class="tool-top">
+          <h3>TakeoverHunter</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Subdomain takeover detector: DNS + HTTP fingerprinting across ~45 services.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/takeoverhunter">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="secritscnner">
+        <div class="tool-top">
+          <h3>Wayback Recon</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Mine archived URLs for hidden JS endpoints, leaked secrets and IDOR/SSRF candidates.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/SecritScnner">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      </div>
+    </section>
+    <section class="cat">
+      <h2><span class="hash">#</span> Web &amp; API</h2>
+      <div class="grid">
+      <article class="tool" id="httpfuzz">
+        <div class="tool-top">
+          <h3>HTTPFuzz</h3>
+          <span class="lang">C</span>
+        </div>
+        <p>Lightweight HTTP fuzzer in C for parameter and endpoint discovery.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/httpfuzz">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="idor-prober">
+        <div class="tool-top">
+          <h3>IDOR Prober</h3>
+          <span class="lang">C</span>
+        </div>
+        <p>Probe API endpoints for Insecure Direct Object Reference vulnerabilities.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/idor_prober">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="jsonexploit">
+        <div class="tool-top">
+          <h3>JsonExploit</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Scan JSON for leaked secrets: JWTs, API keys, tokens and card numbers.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/JsonExploit">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="payloadforge">
+        <div class="tool-top">
+          <h3>PayloadForge</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Payload generator and mutator: 7 vuln types, 6 encodings, WAF-bypass variants.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/payloadforge">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="s3-toolkit">
+        <div class="tool-top">
+          <h3>S3 Toolkit</h3>
+          <span class="lang">Shell</span>
+        </div>
+        <p>Enumerate S3 buckets and check for public access and misconfigurations.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/s3-toolkit">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="webtrap">
+        <div class="tool-top">
+          <h3>WebTrap</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Web honeypot / decoy that detects and logs malicious scanning activity.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/WebTrap">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      </div>
+    </section>
+    <section class="cat">
+      <h2><span class="hash">#</span> Offensive</h2>
+      <div class="grid">
+      <article class="tool" id="aptsim">
+        <div class="tool-top">
+          <h3>aptsim</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Inert APT behaviour simulator for detection engineering. Reversible, loopback-only C2.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/aptsim">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="keylogger">
+        <div class="tool-top">
+          <h3>Keylogger</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Educational input-capture demo for red-team and security awareness training.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/keylogger">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="picoctf-poweranalysis-part1">
+        <div class="tool-top">
+          <h3>PowerAnalysis</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>picoCTF crypto challenge: AES correlation power analysis exploit.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/picoCTF-PowerAnalysis-Part1">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="ssh-bruteforce">
+        <div class="tool-top">
+          <h3>SSH Bruteforce</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>SSH credential testing for authorized penetration tests and password audits.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/ssh-bruteforce">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="vanta">
+        <div class="tool-top">
+          <h3>VANTA</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Red-team pentest framework: fail-closed scope guard, attack-path correlation, ATT&amp;CK mapping.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/vanta">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      </div>
+    </section>
+    <section class="cat">
+      <h2><span class="hash">#</span> Workflow</h2>
+      <div class="grid">
+      <article class="tool" id="bountycommand">
+        <div class="tool-top">
+          <h3>BountyCommand</h3>
+          <span class="lang">JavaScript</span>
+        </div>
+        <p>Bug bounty command center: targets, findings, payload lab, CVSS, reports.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/bountycommand">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="bountyreport">
+        <div class="tool-top">
+          <h3>BountyReport</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Report generator with CVSS 3.1 calculator, 27 templates, 5 platform formats.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/bountyreport">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="vulnradar">
+        <div class="tool-top">
+          <h3>VulnRadar</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Terminal mission control for hunters: curses TUI with radar, targets and loot.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/vulnradar">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      </div>
+    </section>
+    <section class="cat">
+      <h2><span class="hash">#</span> Monitoring</h2>
+      <div class="grid">
+      <article class="tool" id="cpp-monitoring-tool">
+        <div class="tool-top">
+          <h3>C++ Monitoring</h3>
+          <span class="lang">C++</span>
+        </div>
+        <p>Zero-dependency C++17 agent + multi-client collector dashboard with alerts.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/cpp-monitoring-tool">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="echo-server">
+        <div class="tool-top">
+          <h3>Echo Server</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Minimal, robust TCP echo server in pure Python — a clean sockets reference.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/echo-server">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="remote-monitoring-tool">
+        <div class="tool-top">
+          <h3>Remote Monitoring</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Client-server tool for remote system monitoring over a network.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/remote-monitoring-tool">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      </div>
+    </section>
+    <section class="cat">
+      <h2><span class="hash">#</span> Utilities</h2>
+      <div class="grid">
+      <article class="tool" id="ascii-banner-generator">
+        <div class="tool-top">
+          <h3>ASCII Banner</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>CLI that generates figlet-style ASCII art banners for terminal apps.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/ascii-banner-generator">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="ignite-cli">
+        <div class="tool-top">
+          <h3>Ignite CLI</h3>
+          <span class="lang">Python</span>
+        </div>
+        <p>Cinematic file deletion: watch files burn to ash in truecolor before rm unlinks them.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/ignite-cli">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="wayland-screen-share">
+        <div class="tool-top">
+          <h3>Wayland Screen Share</h3>
+          <span class="lang">Shell</span>
+        </div>
+        <p>Screen sharing utility for Wayland-based Linux desktops.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/wayland-screen-share">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      </div>
+    </section>
+    <section class="cat">
+      <h2><span class="hash">#</span> Meta</h2>
+      <div class="grid">
+      <article class="tool" id="venu-exe-github-io">
+        <div class="tool-top">
+          <h3>Portfolio</h3>
+          <span class="lang">HTML</span>
+        </div>
+        <p>Personal site: security research, projects and contact.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/Venu-exe.github.io">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="venu-exe">
+        <div class="tool-top">
+          <h3>Profile</h3>
+          <span class="lang"></span>
+        </div>
+        <p>GitHub profile README — who I am and what I am building.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/Venu-exe">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="tool" id="portfolio">
+        <div class="tool-top">
+          <h3>Tool Index</h3>
+          <span class="lang"></span>
+        </div>
+        <p>Index of all open-source security tooling projects.</p>
+        <a class="tool-link" href="https://github.com/Venu-exe/portfolio">View repo <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; <span id="y">2026</span> Venu-exe &middot; Ethical hacking only &mdash; responsible disclosure.</p>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
